@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Portfólio de Gabrielly Cristine — Desenvolvedora de Software, Backend, Full Stack, automação, dados e inteligência artificial.">
+  <title>Gabrielly Cristine | Desenvolvedora de Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020; --panel: #111a2e; --panel2: #151f36;
+      --text: #edf2ff; --muted: #a7b2ca; --line: rgba(180,198,235,.15);
+      --accent: #8b9cff; --accent2: #62dfc2; --max: 1080px;
+      --shadow: 0 18px 60px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: radial-gradient(circle at 80% 0%, #1b2850 0, transparent 32rem), var(--bg); color: var(--text); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent2); }
+    .wrap { width: min(var(--max), calc(100% - 42px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.82); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 700 1.05rem "Space Grotesk"; letter-spacing: -.03em; }
+    .brand span { color: var(--accent2); }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: .88rem; }
+    .hero { padding: 100px 0 82px; display: grid; grid-template-columns: 1.4fr .8fr; gap: 56px; align-items: center; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: .16em; font-size: .73rem; font-weight: 700; }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.12; letter-spacing: -.04em; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.3rem); margin: 16px 0 20px; max-width: 760px; }
+    h1 span { color: var(--accent); }
+    .lead { color: #c4cde0; font-size: 1.12rem; max-width: 650px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { padding: 12px 18px; border: 1px solid var(--line); border-radius: 10px; font-weight: 700; font-size: .9rem; transition: .2s; }
+    .btn.primary { color: #09111e; background: var(--accent2); border-color: var(--accent2); }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card { padding: 26px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(26,39,69,.92), rgba(16,24,43,.9)); border-radius: 20px; box-shadow: var(--shadow); }
+    .monogram { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; font: 700 1.7rem "Space Grotesk"; color: #0b1020; background: linear-gradient(135deg,var(--accent2),var(--accent)); margin-bottom: 22px; }
+    .hero-card h3 { font-size: 1.3rem; margin: 0 0 8px; }
+    .hero-card p { color: var(--muted); margin: 0; }
+    .quick { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 24px; }
+    .quick div { border-top: 1px solid var(--line); padding-top: 12px; }
+    .quick strong { display: block; font: 600 1.15rem "Space Grotesk"; }
+    .quick small { color: var(--muted); }
+    section { padding: 62px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    h2 { font-size: clamp(1.9rem,4vw,2.7rem); margin: 8px 0 0; }
+    .section-intro { color: var(--muted); max-width: 600px; margin: 12px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .panel p { color: #c4cde0; margin-top: 0; }
+    .taglist { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { font-size: .82rem; color: #dce5ff; border: 1px solid rgba(139,156,255,.25); background: rgba(139,156,255,.09); padding: 6px 10px; border-radius: 7px; }
+    .cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .project { display: flex; flex-direction: column; min-height: 250px; background: linear-gradient(145deg,var(--panel),#10182a); border: 1px solid var(--line); border-radius: 16px; padding: 23px; transition: .2s; }
+    .project:hover { transform: translateY(-3px); border-color: rgba(139,156,255,.5); }
+    .project-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; color: var(--accent2); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+    .project h3 { font-size: 1.35rem; margin: 18px 0 10px; }
+    .project p { color: var(--muted); margin: 0 0 18px; }
+    .project .taglist { margin-top: auto; }
+    .project-link { display: inline-flex; margin-top: 18px; color: var(--accent2); font-weight: 700; font-size: .88rem; }
+    .timeline { display: grid; gap: 14px; }
+    .job { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .job:last-child { border-bottom: 0; }
+    .date { color: var(--accent2); font-size: .82rem; font-weight: 700; }
+    .job h3 { font-size: 1.2rem; margin: 0 0 4px; }
+    .company { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+    .job p { color: #c4cde0; margin: 0; }
+    .skills { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .skill h3 { font-size: 1rem; margin: 0 0 14px; }
+    .education { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .edu strong { display: block; font-family: "Space Grotesk"; margin-bottom: 7px; }
+    .edu span { color: var(--muted); font-size: .88rem; }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px; background: linear-gradient(120deg,rgba(139,156,255,.14),rgba(98,223,194,.08)); border: 1px solid var(--line); border-radius: 18px; }
+    .contact h2 { margin: 0 0 10px; }
+    .contact p { color: var(--muted); margin: 0; }
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: .83rem; }
+    .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .navlinks { display: none; }
+      .hero { padding: 70px 0 55px; grid-template-columns: 1fr; gap: 30px; }
+      .about-grid,.cards,.skills,.education { grid-template-columns: 1fr; }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+      .section-head { display: block; }
+      .contact { display: block; }
+      .contact .actions { margin-top: 22px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Navegação principal">
+    <a class="brand" href="#inicio">GC<span>.</span></a>
+    <div class="navlinks">
+      <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#habilidades">Habilidades</a><a href="#formacao">Formação</a><a href="#contato">Contato</a>
+    </div>
+    <a class="btn" href="https://github.com/gabcrrstt" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="inicio">
+    <div>
+      <div class="eyebrow">Desenvolvedora de Software · Porto Velho, RO</div>
+      <h1>Olá, eu sou a <span>Gabrielly.</span></h1>
+      <p class="lead">Desenvolvedora de software com experiência em aplicações web, APIs, automação de processos e análise de dados. Gosto de transformar problemas reais em soluções confiáveis por meio de código.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projetos">Explorar projetos ↓</a>
+        <a class="btn" href="https://www.linkedin.com/in/gabrielly-cristine-araujo-rodrigues-991b55164" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="mailto:gabriellycristinea@gmail.com">Enviar e-mail</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="monogram">GC</div>
+      <h3>Software · Backend · Dados · IA</h3>
+      <p>Bacharel em Ciência da Computação pela UNIR e pós-graduanda em Inteligência Artificial e Machine Learning pela UTFPR.</p>
+      <div class="quick">
+        <div><strong>Python</strong><small>Automação e dados</small></div>
+        <div><strong>TypeScript</strong><small>Web e APIs</small></div>
+        <div><strong>SQL</strong><small>Dados e persistência</small></div>
+        <div><strong>ML</strong><small>Pesquisa aplicada</small></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Quem sou</div><h2>Sobre mim</h2></div></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>Minha trajetória na tecnologia começou no curso técnico em Informática do IFRO. Depois, me formei em Ciência da Computação pela Universidade Federal de Rondônia (UNIR) e iniciei uma pós-graduação em Inteligência Artificial e Machine Learning na UTFPR.</p>
+          <p>Atuei com desenvolvimento web, suporte de TI, pesquisa científica e automação de processos. Tenho interesse especial em construir sistemas que integrem serviços, organizem dados e reduzam tarefas manuais.</p>
+          <p>Busco oportunidades em desenvolvimento de software, especialmente Backend e Full Stack, além de projetos relacionados a automação, dados e IA.</p>
+        </div>
+        <div class="panel">
+          <h3>Áreas de atuação</h3>
+          <div class="taglist">
+            <span class="tag">Desenvolvimento Backend</span><span class="tag">Full Stack</span><span class="tag">APIs REST</span><span class="tag">Automação</span><span class="tag">Engenharia de Dados</span><span class="tag">Machine Learning</span><span class="tag">Integração de sistemas</span><span class="tag">Business Intelligence</span>
+          </div>
+          <p style="margin:22px 0 0">Localização: Porto Velho / Rondônia · Disponibilidade para oportunidades remotas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Trabalhos selecionados</div><h2>Projetos em destaque</h2><p class="section-intro">Uma seleção de projetos acadêmicos e técnicos que demonstram diferentes frentes da minha experiência.</p></div>
+      </div>
+      <div class="cards">
+        <article class="project">
+          <div class="project-top"><span>Trabalho de conclusão de curso</span><span>01</span></div>
+          <h3>Previsão de queimadas em Rondônia</h3>
+          <p>Análise de dados do INPE e desenvolvimento de modelo preditivo para estudar a ocorrência de queimadas em Rondônia, com exploração temporal e espacial dos dados.</p>
+          <div class="taglist"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Random Forest</span><span class="tag">QGIS</span></div>
+          <a class="project-link" href="https://github.com/gabcrrstt/TCC-QUEIMADAS" target="_blank" rel="noreferrer">Ver repositório ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span>Dados e visualização</span><span>02</span></div>
+          <h3>Dashboard ENADE 2023</h3>
+          <p>Aplicação para explorar e visualizar dados do ENADE, transformando dados educacionais em indicadores e gráficos interativos.</p>
+          <div class="taglist"><span class="tag">Python</span><span class="tag">Dash</span><span class="tag">Plotly</span><span class="tag">Pandas</span></div>
+          <a class="project-link" href="https://github.com/gabcrrstt/enade-dashboard" target="_blank" rel="noreferrer">Ver repositório ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span>Pesquisa científica · PIBIC</span><span>03</span></div>
+          <h3>IA aplicada a imagens médicas</h3>
+          <p>Pesquisa em aprendizado de máquina aplicada à análise de imagens médicas, com avaliação por métricas como AUC, MCC, sensibilidade, especificidade e distância de Hausdorff.</p>
+          <div class="taglist"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">NumPy</span><span class="tag">Métricas</span></div>
+          <a class="project-link" href="https://github.com/gabcrrstt/Auxilio-ao-diagnostico-de-fraturas-por-fragilidade-ossea-lombar-usando-aprendizado-de-maquina" target="_blank" rel="noreferrer">Ver repositório ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span>Backend</span><span>04</span></div>
+          <h3>Task Management API</h3>
+          <p>Projeto de API para gerenciamento de tarefas, demonstrando desenvolvimento Backend com TypeScript e NestJS.</p>
+          <div class="taglist"><span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">API REST</span></div>
+          <a class="project-link" href="https://github.com/gabcrrstt/task-management-api" target="_blank" rel="noreferrer">Ver repositório ↗</a>
+        </article>
+        <article class="project">
+          <div class="project-top"><span>Projeto institucional · UNIR</span><span>05</span></div>
+          <h3>DTI Frotas e dashboards</h3>
+          <p>Experiência no desenvolvimento de um sistema de gestão da frota universitária e painéis de acompanhamento de combustível e quilometragem. Descrição técnica; código institucional não publicado.</p>
+          <div class="taglist"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">Power BI</span></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><span>Integração de sistemas · UNIR</span><span>06</span></div>
+          <h3>Servidor SIP2 para biblioteca</h3>
+          <p>Implementação de um servidor em Python para integração entre sistemas da biblioteca, SIGAA e equipamentos de autoatendimento com RFID.</p>
+          <div class="taglist"><span class="tag">Python</span><span class="tag">SIP2</span><span class="tag">Integração</span><span class="tag">RFID</span></div>
+        </article>
+      </div>
+      <p class="section-intro">Projetos institucionais são apresentados apenas como descrição de experiência. Não há código proprietário disponibilizado neste portfólio.</p>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Trajetória profissional</div><h2>Experiência</h2></div></div>
+      <div class="panel timeline">
+        <article class="job">
+          <div class="date">Atual</div>
+          <div><h3>Desenvolvedora de Software Júnior</h3><div class="company">Fiscontech</div><p>Desenvolvimento e manutenção de automações de processos com Python, Node.js, TypeScript e PHP/Laravel. Atuação com robôs para consulta a portais públicos, preenchimento de formulários, obtenção de documentos, emissão de certidões, logs e monitoramento. Experiência com Docker e CI/CD.</p></div>
+        </article>
+        <article class="job">
+          <div class="date">Jun/2024 — Out/2025</div>
+          <div><h3>Estagiária de Desenvolvimento Full Stack e Suporte de TI</h3><div class="company">DTI — Diretoria de Tecnologia da Informação · UNIR</div><p>Desenvolvimento com React, TypeScript, Material UI e Node.js; consumo e integração de APIs REST; consultas em PostgreSQL e MySQL; versionamento com Git/GitLab e organização de tarefas no Jira. Atuação no DTI Frotas, dashboards em Power BI, Flutter/Dart e suporte a ambientes Windows e Linux.</p></div>
+        </article>
+        <article class="job">
+          <div class="date">Set/2022 — Ago/2024</div>
+          <div><h3>Desenvolvedora Técnica Júnior</h3><div class="company">Projeto Cidades Inteligentes · IFRO</div><p>Desenvolvimento de soluções web e APIs com React, Node.js, TypeScript e Python, em projetos relacionados a serviços e dados públicos.</p></div>
+        </article>
+        <article class="job">
+          <div class="date">Experiência freelance</div>
+          <div><h3>Desenvolvedora Full Stack Freelancer</h3><div class="company">Editora Aimbere de Jornais, Livros e Revistas</div><p>Migração e personalização de loja virtual na Shopify, desenvolvimento com Liquid, HTML, CSS e JavaScript, tratamento e importação de dados com Python e configuração de redirecionamentos para preservação de SEO.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Stack e ferramentas</div><h2>Habilidades técnicas</h2></div></div>
+      <div class="skills">
+        <div class="panel"><h3>Backend e linguagens</h3><div class="taglist"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Java</span><span class="tag">APIs REST</span></div></div>
+        <div class="panel"><h3>Frontend</h3><div class="taglist"><span class="tag">React</span><span class="tag">Material UI</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Shopify Liquid</span><span class="tag">Flutter / Dart</span></div></div>
+        <div class="panel"><h3>Dados e IA</h3><div class="taglist"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">Machine Learning</span><span class="tag">Power BI</span><span class="tag">QGIS</span></div></div>
+        <div class="panel"><h3>Bancos de dados</h3><div class="taglist"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">DBeaver</span></div></div>
+        <div class="panel"><h3>DevOps e colaboração</h3><div class="taglist"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitLab</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Jira</span><span class="tag">OpenObserve</span></div></div>
+        <div class="panel"><h3>Outras experiências</h3><div class="taglist"><span class="tag">Web scraping</span><span class="tag">Automação</span><span class="tag">SIP2</span><span class="tag">RFID</span><span class="tag">Suporte Windows/Linux</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Educação</div><h2>Formação acadêmica</h2></div></div>
+      <div class="education">
+        <div class="panel edu"><strong>Pós-graduação em Inteligência Artificial e Machine Learning</strong><span>UTFPR · Em andamento · 2026</span></div>
+        <div class="panel edu"><strong>Bacharelado em Ciência da Computação</strong><span>Universidade Federal de Rondônia (UNIR) · 2021–2026</span></div>
+        <div class="panel edu"><strong>Técnico em Informática integrado ao Ensino Médio</strong><span>Instituto Federal de Rondônia (IFRO) · 2017–2019</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact">
+        <div><div class="eyebrow">Contato</div><h2>Vamos conversar?</h2><p>Estou aberta a oportunidades em desenvolvimento de software, Backend, Full Stack, automação e dados.</p></div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:gabriellycristinea@gmail.com">gabriellycristinea@gmail.com</a>
+          <a class="btn" href="https://github.com/gabcrrstt" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/gabrielly-cristine-araujo-rodrigues-991b55164" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Gabrielly Cristine Araujo Rodrigues</span><span>Desenvolvido com HTML, CSS e JavaScript · GitHub Pages</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
