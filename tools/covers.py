@@ -133,24 +133,41 @@ arrow(ax, 4.6, 2.5, 4.6, 1.05, color=TEAL)
 ax.text(0.5, 5.2, "Docker · CI/CD", color=FAINT, fontsize=13, family=MONO)
 save(fig, "automacoes.png")
 
-# 4. DTI Frotas: database -> SQL -> Power BI panels (illustration, no real numbers)
+# 4. DTI Frotas: a web system built from scratch that replaced paper work
+# (illustration; the dashboard bars are decorative, not real numbers)
 fig, ax = canvas(4)
-box(ax, 0.5, 3.6, 2.8, 1.1, "PostgreSQL", color=TEAL, title_size=16)
-box(ax, 0.5, 1.6, 2.8, 1.1, "MySQL", color=TEAL, title_size=16)
-box(ax, 4.2, 2.6, 2.2, 1.1, "SQL", "queries", color=VIOLET)
-arrow(ax, 3.3, 4.1, 4.2, 3.35)
-arrow(ax, 3.3, 2.1, 4.2, 2.95)
-arrow(ax, 6.4, 3.15, 7.2, 3.15)
-ax.add_patch(FancyBboxPatch((7.2, 0.8), 4.3, 4.6, boxstyle="round,pad=0,rounding_size=0.25",
+# before: paper forms, crossed out
+for k in range(3):
+    ax.add_patch(FancyBboxPatch((0.55 + k * 0.18, 2.35 - k * 0.18), 1.5, 1.9,
+                                boxstyle="round,pad=0,rounding_size=0.08",
+                                fc=PANEL2, ec=FAINT, lw=1.5, zorder=3 + k))
+for k in range(4):
+    ax.plot([1.1, 2.0], [3.75 - k * 0.32, 3.75 - k * 0.32], color=FAINT, lw=2,
+            zorder=7, solid_capstyle="round")
+ax.plot([0.5, 2.6], [1.9, 4.4], color=CORAL, lw=4, zorder=8, solid_capstyle="round")
+ax.text(1.55, 1.45, "manual", color=CORAL, fontsize=13, family=MONO, ha="center")
+arrow(ax, 2.8, 3.1, 3.5, 3.1, color=CORAL)
+# after: frontend <-> API <-> databases
+box(ax, 3.6, 3.75, 2.7, 1.15, "React", "TypeScript", color=TEAL)
+box(ax, 3.6, 1.3, 2.7, 1.15, "Node.js", "TypeScript", color=VIOLET)
+ax.annotate("", xy=(4.95, 2.45), xytext=(4.95, 3.75), zorder=2,
+            arrowprops=dict(arrowstyle="<|-|>", color=PINK, lw=2.4, mutation_scale=18))
+ax.text(5.15, 3.1, "REST API", color=PINK, fontsize=12, family=MONO, va="center")
+box(ax, 3.6, 0.2, 2.7, 0.8, "PostgreSQL · MySQL", color=TEAL, title_size=12.5)
+ax.plot([4.95, 4.95], [1.3, 1.0], color=TEAL, lw=2.4, zorder=2)
+arrow(ax, 6.3, 4.3, 7.1, 4.3, color=TEAL)
+# dashboards panel
+ax.add_patch(FancyBboxPatch((7.1, 0.8), 4.4, 4.6, boxstyle="round,pad=0,rounding_size=0.25",
                             fc=PANEL, ec=AMBER, lw=2, zorder=3))
-ax.text(7.5, 5.0, "Power BI", color=AMBER, fontsize=15, family=SANS, fontweight="bold",
+ax.text(7.45, 5.0, "dashboards", color=AMBER, fontsize=15, family=SANS, fontweight="bold",
         va="center", zorder=4)
-for k, h in enumerate([1.2, 2.0, 1.6, 2.6, 2.2, 3.0]):  # decorative bars
-    ax.add_patch(FancyBboxPatch((7.6 + k * 0.55, 1.2), 0.36, h * 0.85,
+for k, h in enumerate([1.2, 2.0, 1.6, 2.6, 2.2, 3.0]):
+    ax.add_patch(FancyBboxPatch((7.55 + k * 0.55, 1.2), 0.36, h * 0.85,
                                 boxstyle="round,pad=0,rounding_size=0.06",
-                                fc=AMBER if k % 2 else CORAL, ec="none", alpha=0.85, zorder=4))
-ax.text(9.35, 4.45, "fuel · km", color=MUTED, fontsize=12, family=MONO, ha="center", zorder=4)
-ax.text(0.5, 5.25, "React · TypeScript", color=FAINT, fontsize=13, family=MONO)
+                                fc=AMBER if k % 2 else CORAL, ec="none", alpha=0.9, zorder=4))
+ax.text(9.3, 4.45, "fuel · requests · usage", color=MUTED, fontsize=11.5, family=MONO,
+        ha="center", zorder=4)
+ax.text(0.5, 5.25, "UNIR · campi", color=FAINT, fontsize=13, family=MONO)
 save(fig, "dti-frotas.png")
 
 # 5. SIP2 server: RFID reader -> Python SIP2 server -> SIGAA

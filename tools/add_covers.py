@@ -23,10 +23,10 @@ COVERS = {
         "Fluxo: CNPJ, robôs, portais das prefeituras e da Receita, PDFs e logs no OpenObserve",
         "Flow: CNPJ, bots, city hall and Federal Revenue portals, PDFs and logs in OpenObserve",
     ),
-    "DTI Frotas e dashboards Power BI": (
+    "Sistema de gestão da frota da UNIR": (
         "dti-frotas.png",
-        "Fluxo: PostgreSQL e MySQL, consultas SQL e painéis no Power BI",
-        "Flow: PostgreSQL and MySQL, SQL queries and Power BI dashboards",
+        "Do trabalho manual a um sistema web: React e Node.js com TypeScript, API REST, PostgreSQL e MySQL, e dashboards",
+        "From manual work to a web system: React and Node.js with TypeScript, REST API, PostgreSQL and MySQL, and dashboards",
     ),
     "Servidor SIP2 para a biblioteca": (
         "sip2.png",
