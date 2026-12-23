@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queimadas em Porto Velho — Gabrielly Cristine</title>
+<meta name="description" content="Painel interativo dos focos de queimada em Porto Velho/RO (INPE, 2015–2025) e do modelo Random Forest do meu TCC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Queimadas em Porto Velho · painel interativo">
+<meta property="og:description" content="Focos de queimada de 2015 a 2025 (INPE) e a previsão do modelo Random Forest do TCC: R² 0,788.">
+<meta property="og:image" content="https://gabcrrstt.github.io/assets/covers/queimadas.png">
+<meta property="og:url" content="https://gabcrrstt.github.io/queimadas/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16;--bg2:#0b1120;--panel:#101830;--panel2:#131d3d;
+  --ink:#eef2ff;--muted:#a7b2d4;--faint:#7785ad;
+  --teal:#2dd4bf;--violet:#a78bfa;--coral:#fb8c7a;--amber:#f5c069;--pink:#f472b6;
+  --line:rgba(167,178,212,.16);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1a1440 0,transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--teal)}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.back{color:var(--muted);text-decoration:none;font-weight:600}
+.back:hover{color:var(--teal)}
+.lang{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(16,24,48,.78)}
+.lang button{border:0;border-radius:999px;padding:7px 10px;min-width:38px;background:transparent;color:var(--muted);font:600 12px "JetBrains Mono",monospace;cursor:pointer}
+.lang button.on{background:linear-gradient(100deg,#14b8a6,#7c5cf0);color:#fff}
+.lang button:focus-visible,.chip:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.hero{padding:26px 0 8px}
+.eyebrow{font:600 12px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:10px 0 12px}
+.hero p{color:var(--muted);max-width:720px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 8px}
+.kpi{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi b{display:block;font:700 26px "Sora";color:var(--teal)}
+.kpi span{color:var(--muted);font-size:14px}
+.kpi:nth-child(2) b{color:var(--coral)}.kpi:nth-child(3) b{color:var(--amber)}.kpi:nth-child(4) b{color:var(--violet)}
+section{margin:34px 0}
+.panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h2{font-size:22px;margin-bottom:6px}
+.panel .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{font:500 13px "JetBrains Mono",monospace;color:var(--ink);background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.3);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--teal);color:#06231f;border-color:var(--teal)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{fill:var(--faint);font:11px "JetBrains Mono",monospace}
+.axis line,.grid line{stroke:var(--line)}
+.tip{position:absolute;pointer-events:none;background:#0b1120f2;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12.5px "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.legend{display:flex;gap:16px;color:var(--muted);font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.two>*{min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px}
+.metrics div{background:rgba(7,11,22,.45);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.metrics b{display:block;font:700 22px "Sora";color:var(--violet)}
+.metrics span{color:var(--muted);font-size:13px}
+.bars .row{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.bars .row .lbl{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.bars .row .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--violet),var(--pink))}
+.bars .row .val{font-family:"JetBrains Mono",monospace;color:var(--ink);text-align:right;font-size:12.5px}
+.heat{overflow-x:auto}
+.note{color:var(--faint);font-size:14px}
+footer{padding:30px 0 50px;color:var(--faint);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr 1fr}.bars .row{grid-template-columns:120px 1fr 48px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../" data-i18n="back">← Voltar ao portfólio</a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" class="on" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">Demo do TCC · INPE BDQueimadas</span>
+    <h1 data-i18n="title">Queimadas em Porto Velho</h1>
+    <p data-i18n="lead">Focos de queimada registrados pelo INPE em Porto Velho/RO de 2015 a 2025, e a previsão diária do modelo Random Forest do meu TCC. Passe o mouse ou o dedo nos gráficos para ver cada dia.</p>
+  </div>
+
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+
+  <section class="panel" aria-labelledby="h-serie">
+    <h2 id="h-serie" data-i18n="seriesTitle">Focos por dia</h2>
+    <p class="sub" data-i18n="seriesSub">Escolha um ano. Os dias sem registro de foco não aparecem na base.</p>
+    <div class="chips" id="years" role="group" aria-label="Ano"></div>
+    <div class="chart" id="series"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-heat">
+    <h2 id="h-heat" data-i18n="heatTitle">Mês a mês</h2>
+    <p class="sub" data-i18n="heatSub">Total de focos em cada mês. Agosto a outubro concentram 88% dos focos. Em 2024, a base começa em maio.</p>
+    <div class="chart heat" id="heat"></div>
+  </section>
+
+  <section class="two">
+    <div class="panel" aria-labelledby="h-model">
+      <h2 id="h-model" data-i18n="modelTitle">Real vs previsto</h2>
+      <p class="sub" data-i18n="modelSub">Últimos 20% da série, que o modelo não viu no treino.</p>
+      <div class="metrics" id="metrics"></div>
+      <div class="chart" id="model"></div>
+      <div class="legend"><span><i style="background:var(--teal)"></i><span data-i18n="real">Real</span></span><span><i style="background:var(--coral)"></i><span data-i18n="pred">Previsto</span></span></div>
+    </div>
+    <div class="panel" aria-labelledby="h-imp">
+      <h2 id="h-imp" data-i18n="impTitle">O que mais pesa</h2>
+      <p class="sub" data-i18n="impSub">Importância de cada variável no modelo.</p>
+      <div class="bars" id="imp"></div>
+      <p class="note" data-i18n="impNote">Os focos dos dois dias anteriores (lag_1 e lag_2) dizem muito: o fogo de hoje costuma continuar amanhã.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="howTitle">Como foi feito</h2>
+    <p class="sub" data-i18n="how">Dados do INPE agregados por dia, com chuva, dias sem chuva, risco de fogo e FRP. Random Forest com busca em grade, divisão temporal 80/20 e validação cruzada em 5 partes. Os números desta página foram recalculados com o mesmo código do TCC.</p>
+    <p class="note"><a href="https://github.com/gabcrrstt/TCC-QUEIMADAS" data-i18n="code">Ver o código no GitHub →</a></p>
+  </section>
+
+  <footer><span data-i18n="foot">Gabrielly Cristine · dados: INPE BDQueimadas</span></footer>
+</div>
+
+<script>
+(() => {
+  const T = {
+    pt: {
+      back:"← Voltar ao portfólio", eyebrow:"Demo do TCC · INPE BDQueimadas", title:"Queimadas em Porto Velho",
+      lead:"Focos de queimada registrados pelo INPE em Porto Velho/RO de 2015 a 2025, e a previsão diária do modelo Random Forest do meu TCC. Passe o mouse ou o dedo nos gráficos para ver cada dia.",
+      seriesTitle:"Focos por dia", seriesSub:"Escolha um ano. Os dias sem registro de foco não aparecem na base.",
+      heatTitle:"Mês a mês", heatSub:"Total de focos em cada mês. Agosto a outubro concentram 88% dos focos. Em 2024, a base começa em maio.",
+      modelTitle:"Real vs previsto", modelSub:"Últimos 20% da série, que o modelo não viu no treino.",
+      real:"Real", pred:"Previsto", impTitle:"O que mais pesa", impSub:"Importância de cada variável no modelo.",
+      impNote:"Os focos dos dois dias anteriores (lag_1 e lag_2) dizem muito: o fogo de hoje costuma continuar amanhã.",
+      howTitle:"Como foi feito", how:"Dados do INPE agregados por dia, com chuva, dias sem chuva, risco de fogo e FRP. Random Forest com busca em grade, divisão temporal 80/20 e validação cruzada em 5 partes. Os números desta página foram recalculados com o mesmo código do TCC.",
+      code:"Ver o código no GitHub →", foot:"Gabrielly Cristine · dados: INPE BDQueimadas",
+      all:"Todos", total:"focos no período", peak:"maior dia", worst:"ano com mais focos", r2:"R² do modelo",
+      mae:"MAE (focos/dia)", cv:"R² validação cruzada", focos:"focos", months:["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],
+      feat:{media_dias_sem_chuva:"dias sem chuva",media_precipitacao:"chuva",media_risco_fogo:"risco de fogo",media_frp:"FRP",Estacao_Seca:"estação seca",lag_1:"lag_1 (ontem)",lag_2:"lag_2 (anteontem)"}
+    },
+    en: {
+      back:"← Back to portfolio", eyebrow:"Thesis demo · INPE BDQueimadas", title:"Wildfires in Porto Velho",
+      lead:"Fire hotspots recorded by INPE in Porto Velho, Brazil, from 2015 to 2025, and the daily forecast of the Random Forest model from my thesis. Hover or tap the charts to see each day.",
+      seriesTitle:"Hotspots per day", seriesSub:"Pick a year. Days with no hotspot record are not in the dataset.",
+      heatTitle:"Month by month", heatSub:"Total hotspots in each month. August to October hold 88% of them. In 2024 the data starts in May.",
+      modelTitle:"Real vs predicted", modelSub:"The last 20% of the series, which the model did not see in training.",
+      real:"Real", pred:"Predicted", impTitle:"What matters most", impSub:"Importance of each feature in the model.",
+      impNote:"The hotspots of the two previous days (lag_1 and lag_2) say a lot: today's fire usually goes on tomorrow.",
+      howTitle:"How it was built", how:"INPE data aggregated per day, with rain, days without rain, fire risk and FRP. Random Forest with grid search, a temporal 80/20 split and 5-fold cross-validation. The numbers on this page were recomputed with the thesis code.",
+      code:"See the code on GitHub →", foot:"Gabrielly Cristine · data: INPE BDQueimadas",
+      all:"All", total:"hotspots in the period", peak:"peak day", worst:"worst year", r2:"model R²",
+      mae:"MAE (hotspots/day)", cv:"cross-validated R²", focos:"hotspots", months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+      feat:{media_dias_sem_chuva:"days without rain",media_precipitacao:"rain",media_risco_fogo:"fire risk",media_frp:"FRP",Estacao_Seca:"dry season",lag_1:"lag_1 (yesterday)",lag_2:"lag_2 (2 days ago)"}
+    }
+  };
+  // Same default as the portfolio (Portuguese); the portfolio passes ?lang=en when English is on.
+  let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "pt";
+  let data, year = "all";
+  const css = getComputedStyle(document.documentElement);
+  const C = n => css.getPropertyValue(n).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  const fmt = n => n.toLocaleString(lang === "pt" ? "pt-BR" : "en-US");
+  const fdate = s => { const [y,m,d] = s.split("-"); return lang === "pt" ? `${d}/${m}/${y}` : `${T.en.months[+m-1]} ${+d}, ${y}`; };
+
+  function el(tag, attrs = {}, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function tooltip(box) {
+    let t = box.querySelector(".tip");
+    if (!t) { t = document.createElement("div"); t.className = "tip"; box.appendChild(t); }
+    return t;
+  }
+
+  // Line chart with hover. series: [{values:[...], color}], xs: dates (strings)
+  function lineChart(box, xs, series, label) {
+    box.querySelectorAll("svg").forEach(s => s.remove());
+    const W = Math.max(300, Math.round(box.clientWidth || 1000)), H = Math.round(Math.min(340, Math.max(220, W * 0.36))), L = 52, R = 14, Tp = 12, B = 30;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label });
+    box.prepend(svg);
+    const max = Math.max(1, ...series.flatMap(s => s.values));
+    const X = i => L + (xs.length < 2 ? 0 : i * (W - L - R) / (xs.length - 1));
+    const Y = v => Tp + (H - Tp - B) * (1 - v / max);
+    const g = el("g", { class: "axis" }, svg);
+    const step = Math.pow(10, Math.floor(Math.log10(max))) * (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 2 : 1);
+    for (let v = 0; v <= max; v += step) {
+      el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v) }, g);
+      const t = el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, g); t.textContent = fmt(v);
+    }
+    const years = [...new Set(xs.map(d => d.slice(0, 4)))];
+    const ticks = years.length > 1 ? years.map(yv => xs.findIndex(d => d.startsWith(yv))) :
+      T[lang].months.map((_, m) => xs.findIndex(d => +d.slice(5, 7) === m + 1)).filter(i => i >= 0);
+    let lastX = -Infinity;
+    ticks.forEach(i => {
+      if (X(i) - lastX < 42) return;  // skip labels that would overlap
+      lastX = X(i);
+      const t = el("text", { x: X(i), y: H - 8, "text-anchor": "middle" }, g);
+      t.textContent = years.length > 1 ? xs[i].slice(0, 4) : T[lang].months[+xs[i].slice(5, 7) - 1];
+    });
+    series.forEach(s => {
+      const d = s.values.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+      el("path", { d, fill: "none", stroke: s.color, "stroke-width": series.length > 1 ? 1.6 : 1.8, "stroke-linejoin": "round" }, svg);
+    });
+    const cursor = el("line", { y1: Tp, y2: H - B, stroke: C("--faint"), "stroke-dasharray": "3 4", opacity: 0 }, svg);
+    const tip = tooltip(box);
+    const move = ev => {
+      const r = svg.getBoundingClientRect();
+      const px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * W / r.width;
+      const i = Math.max(0, Math.min(xs.length - 1, Math.round((px - L) * (xs.length - 1) / (W - L - R))));
+      cursor.setAttribute("x1", X(i)); cursor.setAttribute("x2", X(i)); cursor.setAttribute("opacity", 1);
+      tip.innerHTML = `${fdate(xs[i])}<br>` + series.map(s => `<span style="color:${s.color}">●</span> ${s.name}: ${fmt(Math.round(s.values[i]))}`).join("<br>");
+      tip.style.left = `${X(i) * r.width / W}px`;
+      tip.style.top = `${Y(Math.max(...series.map(s => s.values[i]))) * r.height / H}px`;
+      tip.classList.add("on");
+    };
+    const leave = () => { tip.classList.remove("on"); cursor.setAttribute("opacity", 0); };
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("touchmove", move, { passive: true });
+    svg.addEventListener("pointerleave", leave);
+  }
+
+  function renderKpis() {
+    const days = year === "all" ? data.days : data.days.filter(d => d.d.startsWith(year));
+    const total = days.reduce((a, d) => a + d.f, 0);
+    const peak = days.reduce((a, d) => (d.f > a.f ? d : a), days[0]);
+    const byYear = {};
+    data.days.forEach(d => { const y = d.d.slice(0, 4); byYear[y] = (byYear[y] || 0) + d.f; });
+    const worst = Object.entries(byYear).sort((a, b) => b[1] - a[1])[0];
+    const t = T[lang];
+    document.getElementById("kpis").innerHTML =
+      `<div class="kpi"><b>${fmt(total)}</b><span>${t.total}</span></div>` +
+      `<div class="kpi"><b>${fmt(peak.f)}</b><span>${t.peak} · ${fdate(peak.d)}</span></div>` +
+      `<div class="kpi"><b>${worst[0]}</b><span>${t.worst} · ${fmt(worst[1])}</span></div>` +
+      `<div class="kpi"><b>${data.model.r2.toLocaleString(lang === "pt" ? "pt-BR" : "en-US")}</b><span>${t.r2}</span></div>`;
+  }
+
+  function renderYears() {
+    const box = document.getElementById("years");
+    const years = [...new Set(data.days.map(d => d.d.slice(0, 4)))];
+    box.innerHTML = "";
+    ["all", ...years].forEach(y => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (y === year ? " on" : "");
+      b.textContent = y === "all" ? T[lang].all : y;
+      b.setAttribute("aria-pressed", y === year);
+      b.onclick = () => { year = y; render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderSeries() {
+    const days = year === "all" ? data.days : data.days.filter(d => d.d.startsWith(year));
+    lineChart(document.getElementById("series"), days.map(d => d.d),
+      [{ name: T[lang].focos, values: days.map(d => d.f), color: C("--coral") }], T[lang].seriesTitle);
+  }
+
+  function renderHeat() {
+    const box = document.getElementById("heat");
+    box.innerHTML = "";
+    const years = [...new Set(data.days.map(d => d.d.slice(0, 4)))];
+    const sum = {};
+    data.days.forEach(d => { const k = d.d.slice(0, 7); sum[k] = (sum[k] || 0) + d.f; });
+    const max = Math.max(...Object.values(sum));
+    const cw = 64, ch = 26, L = 46, Tp = 22;
+    const W = L + cw * 12, H = Tp + ch * years.length + 4;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": T[lang].heatTitle }, box);
+    svg.style.minWidth = "620px";
+    const g = el("g", { class: "axis" }, svg);
+    T[lang].months.forEach((m, i) => { const t = el("text", { x: L + i * cw + cw / 2, y: 14, "text-anchor": "middle" }, g); t.textContent = m; });
+    const tip = tooltip(box);
+    years.forEach((y, r) => {
+      const t = el("text", { x: L - 8, y: Tp + r * ch + ch / 2 + 4, "text-anchor": "end" }, g); t.textContent = y;
+      for (let m = 1; m <= 12; m++) {
+        const k = `${y}-${String(m).padStart(2, "0")}`, v = sum[k] || 0;
+        const a = v ? 0.12 + 0.88 * Math.sqrt(v / max) : 0.04;
+        const rect = el("rect", { x: L + (m - 1) * cw + 2, y: Tp + r * ch + 2, width: cw - 4, height: ch - 4, rx: 5,
+          fill: v ? C("--coral") : C("--faint"), "fill-opacity": a }, svg);
+        rect.addEventListener("pointerenter", () => {
+          const b = svg.getBoundingClientRect();
+          tip.innerHTML = `${T[lang].months[m - 1]} ${y}: ${fmt(v)} ${T[lang].focos}`;
+          tip.style.left = `${(L + (m - 0.5) * cw) * b.width / W}px`;
+          tip.style.top = `${(Tp + r * ch + 2) * b.height / H}px`;
+          tip.classList.add("on");
+        });
+        rect.addEventListener("pointerleave", () => tip.classList.remove("on"));
+      }
+    });
+  }
+
+  function renderModel() {
+    const m = data.model, t = T[lang], loc = lang === "pt" ? "pt-BR" : "en-US";
+    document.getElementById("metrics").innerHTML =
+      `<div><b>${m.r2.toLocaleString(loc)}</b><span>R²</span></div>` +
+      `<div><b>${m.mae.toLocaleString(loc)}</b><span>${t.mae}</span></div>` +
+      `<div><b>${m.cv_r2.toLocaleString(loc)}</b><span>${t.cv}</span></div>`;
+    lineChart(document.getElementById("model"), m.test.map(d => d.d), [
+      { name: t.real, values: m.test.map(d => d.real), color: C("--teal") },
+      { name: t.pred, values: m.test.map(d => d.pred), color: C("--coral") },
+    ], t.modelTitle);
+    const top = m.importance[0].value;
+    document.getElementById("imp").innerHTML = m.importance.map(f =>
+      `<div class="row"><span class="lbl">${t.feat[f.feature] || f.feature}</span>` +
+      `<span class="bar" style="width:${Math.max(2, 100 * f.value / top)}%"></span>` +
+      `<span class="val">${(100 * f.value).toLocaleString(loc, { maximumFractionDigits: 1 })}%</span></div>`).join("");
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.title = lang === "pt" ? "Queimadas em Porto Velho — Gabrielly Cristine" : "Wildfires in Porto Velho — Gabrielly Cristine";
+    document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = T[lang][e.dataset.i18n]; });
+    document.querySelectorAll(".lang button").forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  }
+
+  function render() { applyLang(); renderKpis(); renderYears(); renderSeries(); renderHeat(); renderModel(); }
+
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+
+  fetch("data.json").then(r => r.json()).then(d => { data = d; render(); });
+})();
+</script>
+</body>
+</html>
