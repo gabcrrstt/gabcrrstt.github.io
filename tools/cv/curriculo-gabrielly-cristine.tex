@@ -1,0 +1,292 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=1.4cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tabularx}
+
+\definecolor{azul}{RGB}{25,65,105}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=azul,
+    linkcolor=azul
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\setlist[itemize]{
+    leftmargin=1.25em,
+    itemsep=1pt,
+    topsep=2pt,
+    parsep=0pt
+}
+
+\titleformat{\section}
+    {\large\bfseries\color{azul}}
+    {}{0pt}{}[\titlerule]
+
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+\newcommand{\cvsubheading}[4]{%
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{#1} & \textbf{#2}\\
+    \textit{#3} & \textit{#4}
+  \end{tabularx}\vspace{-4pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE\textbf{Gabrielly Cristine Araujo Rodrigues}}\\[3pt]
+    {\large\color{azul}\textbf{
+    DESENVOLVIMENTO DE SOFTWARE | PYTHON | IA E DADOS}}\\[3pt]
+    Porto Velho, Rondônia \;|\; (69) 99202-8584 \;|\;
+    \href{mailto:gabriellycristinea@gmail.com}
+    {gabriellycristinea@gmail.com}\\[2pt]
+    \href{https://gabcrrstt.github.io}{gabcrrstt.github.io} \;|\;
+    \href{https://github.com/gabcrrstt}{github.com/gabcrrstt}
+\end{center}
+
+\section{Resumo profissional}
+
+Bacharel em Ciência da Computação pela Universidade Federal
+de Rondônia (UNIR), pós-graduanda em Inteligência Artificial
+e Machine Learning pela Universidade Tecnológica Federal
+do Paraná (UTFPR) e Técnica em Informática pelo IFRO.
+Desenvolvedora de software com experiência em automação de
+dados em escala, desenvolvimento web full stack, construção de
+APIs, bancos de dados relacionais e processamento de dados com
+Python. Desenvolvi do zero o sistema de gestão da frota da UNIR,
+que substituiu um processo manual, e hoje mantenho robôs que
+emitem documentos fiscais para centenas de empresas.
+Contribuo com projetos open source e mantenho projetos próprios
+com dados públicos reais de Rondônia, atualizados automaticamente.
+Interesse em soluções aplicadas à pesquisa, à sociobiodiversidade
+e ao monitoramento territorial da Amazônia.
+
+\section{Experiência profissional}
+
+\cvsubheading
+  {Fiscontech}
+  {Dez. 2026 -- atual}
+  {Desenvolvedora de Software Júnior}
+  {Ji-Paraná, RO}
+
+\begin{itemize}
+  \item Desenvolvimento de sites e aplicações web com PHP,
+  Laravel, Node.js e TypeScript.
+  \item Desenvolvimento de automações no Magic Scrap, robô que
+  acessa portais de prefeituras e da Receita Federal a partir
+  de um CNPJ, preenche formulários, resolve captchas, baixa
+  documentos em PDF e devolve o resultado, em escala para
+  centenas de empresas.
+  \item Criação de rotinas de emissão automática de Certidões
+  Negativas de Débitos (CND) municipais e estaduais, eliminando
+  a consulta manual nos sites dos órgãos públicos.
+  \item Mais de 20 pull requests aceitos em um mês, entre novas
+  certidões e correções de robôs quebrados por mudanças nos
+  portais (login gov.br, certificado digital, bloqueio de IP).
+  \item Instalação e configuração do OpenObserve, plataforma
+  open source de observabilidade, e criação de script para
+  enviar dados dos servidores da empresa à plataforma,
+  centralizando os logs dos scripts e serviços em execução
+  para monitorar o ambiente e diagnosticar falhas.
+  \item Entrega de funcionalidades por meio de pull requests e
+  revisão de código do time, com Docker e CI/CD no fluxo de
+  entrega.
+  \item Uso de ferramentas de IA (Claude e Kiro) como apoio à
+  investigação e à implementação, com validação dos resultados.
+\end{itemize}
+
+\cvsubheading
+  {Editora Aimbere de Jornais, Livros e Revistas}
+  {Jul. 2026 -- ago. 2026}
+  {Desenvolvedora Full Stack Freelancer}
+  {Remoto}
+
+\begin{itemize}
+  \item Migração completa de e-commerce da Nuvemshop para Shopify,
+  com tema personalizado em Liquid, HTML, CSS e JavaScript.
+  \item Importação e tratamento de dados de produtos, clientes e
+  imagens com Python, redirecionamentos 301 para preservar o SEO
+  e testes de usabilidade (UX).
+\end{itemize}
+
+\cvsubheading
+  {Diretoria de Tecnologia da Informação -- UNIR}
+  {Jun. 2024 -- out. 2025}
+  {Estagiária de Desenvolvimento Full Stack e Suporte de TI}
+  {Porto Velho, RO}
+
+\begin{itemize}
+  \item Participação, desde a concepção, no desenvolvimento do
+  sistema web de gestão da frota institucional da UNIR (DTI
+  Frotas), usado por diferentes setores e campi e criado para
+  substituir processos antes feitos de forma manual.
+  \item Desenvolvimento de sistemas web institucionais, do
+  levantamento de requisitos à implementação e integração das
+  funcionalidades.
+  \item Interfaces em React, TypeScript e Material UI, com foco
+  em organização das informações, usabilidade e experiência
+  dos usuários.
+  \item Back-end em Node.js e TypeScript com APIs REST, regras de
+  negócio e processamento dos dados.
+  \item Dashboards de uso dos veículos, solicitações, gastos com
+  combustível e quilometragem, incluindo painéis em Power BI.
+  \item PostgreSQL e MySQL, com consultas SQL, manipulação de
+  dados e integração com as aplicações web.
+  \item Trabalho em equipe com Git, GitLab e Jira, em práticas
+  de desenvolvimento ágil; também atuei com Flutter/Dart e
+  suporte técnico em ambientes Windows e Linux.
+\end{itemize}
+
+\cvsubheading
+  {Projeto Cidades Inteligentes -- IFRO}
+  {Set. 2022 -- ago. 2024}
+  {Desenvolvedora Técnica Júnior Nível 1}
+  {Porto Velho, RO}
+
+\begin{itemize}
+  \item Desenvolvimento e manutenção de aplicações web com
+  React, TypeScript, Node.js e Python.
+  \item Desenvolvimento e integração de APIs REST e da
+  comunicação entre front-end, back-end e outros serviços.
+  \item Soluções digitais para a saúde pública, incluindo
+  funcionalidades de chatbot para a UPA de Ariquemes, que permite
+  consultar a disponibilidade de médicos, tirar dúvidas e fazer
+  solicitações relacionadas ao atendimento.
+  \item Investigação de problemas, testes, correções e melhorias,
+  em equipe multidisciplinar e com apoio à documentação técnica.
+\end{itemize}
+
+\section{Projetos com dados reais}
+
+\small Projetos próprios e abertos, que se atualizam sozinhos com
+GitHub Actions e ficam publicados no GitHub Pages, com testes
+automatizados. Código e demos em
+\href{https://github.com/gabcrrstt}{github.com/gabcrrstt}.\normalsize
+
+\begin{itemize}
+  \item \textbf{\href{https://github.com/gabcrrstt/alerta-queimadas}{Alerta de Queimadas}:}
+  previsão diária de focos de queimada em Porto Velho com dados
+  do INPE desde 2015, mapa de risco em células de 11 km e alerta
+  no Telegram. Na validação com 874 dias, o modelo erra em média
+  63 focos por dia, contra 67,4 da regra ``amanhã igual a hoje''.
+  \item \textbf{\href{https://github.com/gabcrrstt/radar-licitacoes-ro}{Radar de Licitações RO}:}
+  robô diário que lê as compras públicas de Rondônia no PNCP e
+  separa por ramo, com filtros, prazos e RSS, para pequenos
+  negócios e MEIs. Trata limites da API com novas tentativas.
+  \item \textbf{\href{https://github.com/gabcrrstt/da-pra-sair-hoje}{Dá pra sair hoje?}:}
+  qualidade do ar e fumaça nas 52 cidades de Rondônia, com PM2,5
+  do Open-Meteo (CAMS) e focos do INPE, classificados pela CONAMA
+  506/2024 e pela OMS, e dicas para grupos sensíveis.
+  \item \textbf{\href{https://github.com/gabcrrstt/combustivel-ro}{Combustível RO}:}
+  postos mais baratos de Rondônia pelo levantamento semanal da ANP.
+\end{itemize}
+
+\section{Contribuições open source}
+
+\begin{itemize}
+  \item \textbf{Querido Diário (Open Knowledge Brasil):} correção
+  do raspador de diários oficiais de Barra Mansa/RJ.
+  \item \textbf{pytest:} opções de doctest desconhecidas passam a
+  ser informadas como erro de uso.
+  \item \textbf{OpenObserve:} documentação de variáveis em painéis
+  Markdown e HTML e da cor de fundo de gráficos de métricas.
+\end{itemize}
+
+\section{Pesquisa e projetos acadêmicos}
+
+\textbf{Análise de dados aplicada ao monitoramento de queimadas
+em Rondônia -- TCC / UNIR}
+\hfill \textit{2026}
+
+\begin{itemize}
+  \item Coleta, tratamento e análise espacial e temporal dos
+  focos de queimadas do INPE em Rondônia, com Python, Pandas,
+  NumPy e Matplotlib.
+  \item Modelagem preditiva com Random Forest
+  (R\textsuperscript{2} de 0,788) e mapas dos focos por município
+  no QGIS.
+\end{itemize}
+
+\textbf{Inteligência Artificial em imagens médicas -- PIBIC / UNIR}
+\hfill \textit{ago. 2023 -- nov. 2024}
+
+\begin{itemize}
+  \item Aprendizado de máquina e processamento de imagens para
+  segmentação de fraturas vertebrais associadas à osteoporose,
+  com Python, NumPy, Pandas e FastCleverSeg2.
+  \item Avaliação dos modelos com AUC, MCC, sensibilidade,
+  especificidade e distância de Hausdorff. Pesquisa do PIBIC
+  com menção honrosa.
+\end{itemize}
+
+\textbf{Servidor de integração SIP2 -- Biblioteca Central / UNIR}
+
+\begin{itemize}
+  \item Servidor em Python com o protocolo SIP2 para integrar o
+  SIGAA aos equipamentos de autoatendimento da Biblioteca
+  Central, com empréstimo, devolução e leitura RFID.
+\end{itemize}
+
+\textbf{Projeto PALOMAKOBA -- UNIR, Motorola e Instituto Eldorado}
+\hfill \textit{ago. 2022 -- mar. 2023}
+
+\begin{itemize}
+  \item Customização do Android (AOSP) em Java, com restrições
+  na interface e no Wi-Fi.
+\end{itemize}
+
+\section{Formação acadêmica}
+
+\cvsubheading
+  {Universidade Tecnológica Federal do Paraná -- UTFPR}
+  {2026 -- atual}
+  {Pós-Graduação em Inteligência Artificial e Machine Learning}
+  {EAD}
+
+\cvsubheading
+  {Universidade Federal de Rondônia -- UNIR}
+  {2021 -- 2026}
+  {Bacharelado em Ciência da Computação}
+  {Porto Velho, RO}
+
+\cvsubheading
+  {Instituto Federal de Rondônia -- IFRO}
+  {2017 -- 2019}
+  {Técnico em Informática integrado ao Ensino Médio}
+  {Porto Velho, RO}
+
+\section{Competências técnicas}
+
+\begin{itemize}
+  \item \textbf{Linguagens:} Python, TypeScript, JavaScript,
+  Java, PHP, SQL e Dart.
+  \item \textbf{Back-end e integração:} Node.js, Laravel,
+  APIs REST, automação web e protocolo SIP2.
+  \item \textbf{Front-end e mobile:} React, HTML5, CSS3,
+  Material UI, Shopify (Liquid), Flutter e Android AOSP.
+  \item \textbf{Dados e inteligência artificial:}
+  Pandas, NumPy, Matplotlib, Scikit-learn, Random Forest e
+  processamento de imagens.
+  \item \textbf{Banco de dados e visualização:} PostgreSQL, MySQL,
+  DBeaver, Power BI e QGIS (dados geográficos).
+  \item \textbf{DevOps e ferramentas:} Docker, GitHub Actions,
+  CI/CD, OpenObserve, OpenTelemetry, Git, GitHub, GitLab, Jira,
+  Taiga, Insomnia, Windows e Linux.
+  \item \textbf{Idiomas:} português nativo, inglês intermediário
+  (leitura avançada) e espanhol intermediário.
+\end{itemize}
+
+\end{document}
